@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Admin - EduBridge{% endblock %}
+{% block content %}
+
+<h3>Admin panel</h3>
+<p class="text-muted">{{ students }} registered students &middot; {{ materials|length }} materials &middot; {{ subjects|length }} subjects</p>
+
+<div class="row g-4">
+
+  <div class="col-md-4">
+    <div class="eb-card">
+      <h5>Add subject</h5>
+      <form method="POST" action="{{ url_for('new_subject') }}">
+        <div class="mb-2">
+          <label class="form-label small">Name</label>
+          <input type="text" class="form-control form-control-sm" name="name" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small">Description</label>
+          <input type="text" class="form-control form-control-sm" name="description">
+        </div>
+        <div class="mb-2">
+          <label class="form-label small">Icon (emoji)</label>
+          <input type="text" class="form-control form-control-sm" name="icon" placeholder="📘">
+        </div>
+        <button type="submit" class="btn eb-btn btn-sm w-100">Add subject</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="eb-card">
+      <h5>Add material</h5>
+      <form method="POST" action="{{ url_for('new_material') }}" enctype="multipart/form-data">
+        <div class="mb-2">
+          <label class="form-label small">Subject</label>
+          <select class="form-select form-select-sm" name="subject_id" required>
+            {% for s in subjects %}
+              <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small">Title</label>
+          <input type="text" class="form-control form-control-sm" name="title" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small">Description</label>
+          <input type="text" class="form-control form-control-sm" name="description">
+        </div>
+        <div class="mb-2">
+          <label class="form-label small">File (pdf/doc/ppt/image)</label>
+          <input type="file" class="form-control form-control-sm" name="file">
+        </div>
+        <div class="mb-2">
+          <label class="form-label small">Or external link</label>
+          <input type="url" class="form-control form-control-sm" name="external_link" placeholder="https://...">
+        </div>
+        <button type="submit" class="btn eb-btn btn-sm w-100">Add material</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="eb-card">
+      <h5>Add quiz question</h5>
+      <form method="POST" action="{{ url_for('new_quiz_question') }}">
+        <div class="mb-2">
+          <label class="form-label small">Subject</label>
+          <select class="form-select form-select-sm" name="subject_id" required>
+            {% for s in subjects %}
+              <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small">Question</label>
+          <input type="text" class="form-control form-control-sm" name="question" required>
+        </div>
+        <div class="mb-2">
+          <input type="text" class="form-control form-control-sm mb-1" name="option_a" placeholder="Option A" required>
+          <input type="text" class="form-control form-control-sm mb-1" name="option_b" placeholder="Option B" required>
+          <input type="text" class="form-control form-control-sm mb-1" name="option_c" placeholder="Option C" required>
+          <input type="text" class="form-control form-control-sm" name="option_d" placeholder="Option D" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small">Correct option</label>
+          <select class="form-select form-select-sm" name="correct_option">
+            <option value="a">A</option>
+            <option value="b">B</option>
+            <option value="c">C</option>
+            <option value="d">D</option>
+          </select>
+        </div>
+        <button type="submit" class="btn eb-btn btn-sm w-100">Add question</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<h5 class="mt-4">All materials</h5>
+<div class="table-responsive">
+<table class="table table-sm">
+  <thead><tr><th>Title</th><th>Subject</th><th>Uploaded by</th><th>Date</th><th></th></tr></thead>
+  <tbody>
+    {% for m in materials %}
+    <tr>
+      <td>{{ m.title }}</td>
+      <td>{{ m.subject.name }}</td>
+      <td>{{ m.uploaded_by }}</td>
+      <td>{{ m.upload_date.strftime('%d %b %Y') }}</td>
+      <td><a href="{{ url_for('delete_material', material_id=m.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this material?')">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% endblock %}

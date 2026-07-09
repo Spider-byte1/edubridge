@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Quiz - {{ subject.name }}{% endblock %}
+{% block content %}
+
+<h3>{{ subject.icon }} {{ subject.name }} Quiz</h3>
+<p class="text-muted">Answer all {{ questions|length }} questions, then submit to see your score.</p>
+
+<form method="POST">
+  {% for q in questions %}
+  <div class="eb-card mb-3">
+    <p><strong>{{ loop.index }}. {{ q.question }}</strong></p>
+    {% for opt, label in [('a', q.option_a), ('b', q.option_b), ('c', q.option_c), ('d', q.option_d)] %}
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="q{{ q.id }}" id="q{{ q.id }}{{ opt }}" value="{{ opt }}" required>
+      <label class="form-check-label" for="q{{ q.id }}{{ opt }}">{{ label }}</label>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <button type="submit" class="btn eb-btn">Submit quiz</button>
+</form>
+
+{% endblock %}

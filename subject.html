@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ subject.name }} - EduBridge{% endblock %}
+{% block content %}
+
+<a href="{{ url_for('dashboard') }}" class="text-decoration-none">&larr; Back to dashboard</a>
+<h3 class="mt-2">{{ subject.icon }} {{ subject.name }}</h3>
+<p class="text-muted">{{ subject.description }}</p>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">Study materials</h5>
+  {% if question_count %}
+    <a href="{{ url_for('quiz', subject_id=subject.id) }}" class="btn eb-btn btn-sm">Take the {{ question_count }}-question quiz</a>
+  {% endif %}
+</div>
+
+{% for m in materials %}
+<div class="material-item d-flex justify-content-between align-items-start flex-wrap">
+  <div>
+    <strong>{{ m.title }}</strong>
+    {% if m.id in completed_ids %}
+      <span class="badge eb-badge-teal ms-1">Completed</span>
+    {% endif %}
+    <p class="text-muted small mb-1">{{ m.description }}</p>
+    <small class="text-muted">Uploaded by {{ m.uploaded_by }} on {{ m.upload_date.strftime('%d %b %Y') }}</small>
+  </div>
+  <div class="d-flex gap-2 mt-2 mt-md-0">
+    {% if m.filename %}
+      <a href="{{ url_for('uploaded_file', filename=m.filename) }}" target="_blank" class="btn btn-sm eb-btn-outline">Download</a>
+    {% elif m.external_link %}
+      <a href="{{ m.external_link }}" target="_blank" class="btn btn-sm eb-btn-outline">Open link</a>
+    {% endif %}
+    {% if m.id not in completed_ids %}
+      <a href="{{ url_for('mark_complete', material_id=m.id) }}" class="btn btn-sm eb-btn">Mark complete</a>
+    {% endif %}
+  </div>
+</div>
+{% else %}
+<p class="text-muted">No materials in this subject yet.</p>
+{% endfor %}
+
+{% endblock %}

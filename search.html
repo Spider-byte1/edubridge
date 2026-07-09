@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Search - EduBridge{% endblock %}
+{% block content %}
+
+<h3>Search results for "{{ query }}"</h3>
+
+{% for m in results %}
+<div class="material-item">
+  <strong>{{ m.title }}</strong>
+  <p class="text-muted small mb-1">{{ m.description }}</p>
+  <a href="{{ url_for('subject_detail', subject_id=m.subject_id) }}" class="btn btn-sm eb-btn-outline">View in subject</a>
+</div>
+{% else %}
+<p class="text-muted">No materials matched your search.</p>
+{% endfor %}
+
+{% endblock %}

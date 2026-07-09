@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Quiz Result - {{ subject.name }}{% endblock %}
+{% block content %}
+
+<div class="eb-card text-center" style="max-width:480px;margin:2rem auto;">
+  <h3>{{ subject.icon }} {{ subject.name }} Quiz Result</h3>
+  <p class="display-5 my-3">{{ score }} / {{ total }}</p>
+  {% set pct = (score / total * 100) if total else 0 %}
+  <p class="text-muted">
+    {% if pct >= 80 %}
+      Excellent work! You've got a strong grasp of this subject.
+    {% elif pct >= 50 %}
+      Good effort — review the materials and try again to improve.
+    {% else %}
+      Keep practicing! Revisit the study materials and retake the quiz.
+    {% endif %}
+  </p>
+  <div class="d-flex gap-2 justify-content-center mt-3">
+    <a href="{{ url_for('subject_detail', subject_id=subject.id) }}" class="btn eb-btn-outline">Back to subject</a>
+    <a href="{{ url_for('quiz', subject_id=subject.id) }}" class="btn eb-btn">Retake quiz</a>
+  </div>
+</div>
+
+{% endblock %}

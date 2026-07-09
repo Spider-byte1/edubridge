@@ -1,0 +1,134 @@
+:root {
+  --eb-navy: #14213d;
+  --eb-teal: #0e7c7b;
+  --eb-amber: #f4a261;
+  --eb-bg: #f7f9fb;
+  --eb-card: #ffffff;
+}
+
+body {
+  background: var(--eb-bg);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #1f2933;
+}
+
+.eb-navbar {
+  background: var(--eb-navy);
+  padding: 0.75rem 0;
+}
+
+.eb-brand {
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.eb-navbar .nav-link {
+  color: #dbe4ee !important;
+}
+
+.eb-btn {
+  background: var(--eb-teal);
+  color: #fff !important;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+}
+
+.eb-btn:hover {
+  background: #0b6362;
+  color: #fff !important;
+}
+
+.eb-btn-outline {
+  background: transparent;
+  border: 1px solid #dbe4ee;
+  color: #dbe4ee !important;
+  border-radius: 6px;
+}
+
+.eb-btn-outline:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.eb-hero {
+  background: linear-gradient(135deg, var(--eb-navy), var(--eb-teal));
+  color: #fff;
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.eb-hero h1 {
+  font-weight: 700;
+}
+
+.eb-stat {
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 0.8rem 1.2rem;
+  display: inline-block;
+  margin-right: 0.8rem;
+}
+
+.eb-card {
+  background: var(--eb-card);
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+  padding: 1.4rem;
+  height: 100%;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.eb-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(20,33,61,0.08);
+}
+
+.eb-icon {
+  font-size: 2rem;
+}
+
+.eb-badge-teal {
+  background: var(--eb-teal);
+  color: #fff;
+}
+
+.eb-badge-amber {
+  background: var(--eb-amber);
+  color: #14213d;
+}
+
+.eb-progress-track {
+  background: #e6ebf1;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.eb-progress-fill {
+  background: var(--eb-teal);
+  height: 100%;
+}
+
+.eb-footer {
+  color: #7c8a9a;
+  border-top: 1px solid #e6ebf1;
+}
+
+.material-item {
+  border: 1px solid #e6ebf1;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  background: #fff;
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 2rem;
+  border: 1px solid #e6ebf1;
+}
