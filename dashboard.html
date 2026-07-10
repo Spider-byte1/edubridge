@@ -1,54 +1,61 @@
-{% extends "base.html" %}
-{% block title %}Dashboard - EduBridge{% endblock %}
-{% block content %}
+{% extends "base.html" %} 
+{% block title %}Dashboard - EduBridge{% endblock %} 
 
-<h3 class="mb-1">Welcome back, {{ current_user.username }} 👋</h3>
-<p class="text-muted">Pick a subject to continue learning.</p>
+{% block content %} 
+<h3 class="mb-1">Welcome back, {{ current_user.username }} 👋</h3> 
+<p class="text-muted">Pick a subject to continue learning.</p> 
 
-<div class="eb-card mb-4">
-  <div class="d-flex justify-content-between mb-2">
-    <span>Your progress</span>
-    <span>{{ completed_count }} / {{ total_materials }} resources completed</span>
-  </div>
-  <div class="eb-progress-track">
-    {% set pct = (completed_count / total_materials * 100) if total_materials else 0 %}
-    <div class="eb-progress-fill" style="width: {{ pct }}%;"></div>
-  </div>
-</div>
+<div class="eb-card mb-4"> 
+  <div class="d-flex justify-content-between mb-2"> 
+    <span>Your progress</span> 
+    <span>{{ completed_count }} / {{ total_materials }} resources completed</span> 
+  </div> 
+  <div class="eb-progress-track"> 
+    {# Cast to int safely to prevent ZeroDivisionError or TypeError if passed as strings #}
+    {% set total = total_materials | int %}
+    {% set pct = (completed_count | int / total * 100) if total > 0 else 0 %} 
+    <div class="eb-progress-fill" style="width: {{ pct }}%;"></div> 
+  </div> 
+</div> 
 
-<div class="row g-3 mb-4">
-  {% for subject in subjects %}
-  <div class="col-md-3 col-sm-6">
-    <div class="eb-card">
-      <div class="eb-icon">{{ subject.icon }}</div>
-      <h5 class="mt-2">{{ subject.name }}</h5>
-      <p class="text-muted small">{{ subject.description }}</p>
-      <a href="{{ url_for('subject_detail', subject_id=subject.id) }}" class="btn btn-sm eb-btn">Open</a>
-    </div>
-  </div>
-  {% else %}
-    <p class="text-muted">No subjects available yet.</p>
-  {% endfor %}
-</div>
+<div class="row g-3 mb-4"> 
+  {% for subject in subjects %} 
+  <div class="col-md-3 col-sm-6"> 
+    <div class="eb-card"> 
+      <div class="eb-icon">{{ subject.icon }}</div> 
+      <h5 class="mt-2">{{ subject.name }}</h5> 
+      <p class="text-muted small">{{ subject.description }}</p> 
+      <a href="{{ url_for('subject_detail', subject_id=subject.id) }}" class="btn btn-sm eb-btn">Open</a> 
+    </div> 
+  </div> 
+  {% else %} 
+  <p class="text-muted">No subjects available yet.</p> 
+  {% endfor %} 
+</div> 
 
-<h5>Recent quiz results</h5>
-{% if my_results %}
-<div class="table-responsive">
-  <table class="table table-sm">
-    <thead><tr><th>Subject</th><th>Score</th><th>Date</th></tr></thead>
-    <tbody>
-      {% for r in my_results %}
+<h5>Recent quiz results</h5> 
+{% if my_results %} 
+<div class="table-responsive"> 
+  <table class="table table-sm"> 
+    <thead>
       <tr>
-        <td>{{ r.subject_name }}</td>
-        <td>{{ r.score }} / {{ r.total }}</td>
-        <td>{{ r.taken_at.strftime('%d %b %Y, %H:%M') }}</td>
+        <th>Subject</th>
+        <th>Score</th>
+        <th>Date</th>
       </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-{% else %}
-<p class="text-muted">You haven't taken any quizzes yet.</p>
-{% endif %}
-
+    </thead> 
+    <tbody> 
+      {% for r in my_results %} 
+      <tr> 
+        <td>{{ r.subject_name }}</td> 
+        <td>{{ r.score }} / {{ r.total }}</td> 
+        <td>{{ r.taken_at.strftime('%d %b %Y, %H:%M') }}</td> 
+      </tr> 
+      {% endfor %} 
+    </tbody> 
+  </table> 
+</div> 
+{% else %} 
+<p class="text-muted">You haven't taken any quizzes yet.</p> 
+{% endif %} 
 {% endblock %}
